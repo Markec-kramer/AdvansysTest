@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sl" ng-app="zaposleniApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Employees</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="bg-gray-100 min-h-screen" ng-controller="ZaposleniController as main">
+
+ 
+  <header class="bg-slate-800 text-white px-8 py-4 shadow-lg">
+    <h1 class="text-xl font-semibold tracking-wide">Company Employees</h1>
+  </header>
+
+  
+  <main class="max-w-4xl mx-auto mt-10 px-6 pb-16">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-slate-800">Company Employees</h2>
+      <button ng-click="main.openAddForm()"
+              class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        + Dodaj zaposlenega
+      </button>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <table class="w-full text-sm">
+
+        <thead class="bg-slate-700 text-white">
+          <tr>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider w-16">#</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider">NAME</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider">USERNAME</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider">EMAIL</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr ng-if="main.users.length === 0">
+            <td colspan="4" class="px-5 py-10 text-center text-gray-400">Nalagam zaposlene...</td>
+          </tr>
+
+          <tr ng-repeat="user in main.users"
+              ng-class="{
+                'bg-blue-50 text-blue-900 font-medium': user === main.selectedUser,
+                'bg-white hover:bg-slate-50': user !== main.selectedUser && $index % 2 === 0,
+                'bg-slate-50 hover:bg-slate-100': user !== main.selectedUser && $index % 2 === 1
+              }"
+              class="border-b border-gray-100 cursor-pointer transition-colors"
+              ng-click="main.selectUser(user)"
+              on-long-press="main.onLongPress(user)">
+            <td class="px-5 py-3 text-gray-500">{{ $index + 1 }}</td>
+            <td class="px-5 py-3">{{ user.name }}</td>
+            <td class="px-5 py-3 text-slate-600">{{ user.username }}</td>
+            <td class="px-5 py-3 text-slate-600">{{ user.email }}</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <user-details
+    ng-if="main.selectedUser"
+    user="main.selectedUser"
+    on-close="main.closeDetails()"
+    on-delete="main.deleteUser(user)">
+  </user-details>
+
+  <add-zaposleni
+    ng-if="main.showAddForm"
+    on-close="main.closeAddForm()"
+    on-save="main.addUser(zaposleni)">
+  </add-zaposleni>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+  <script src="factories/zaposleni.factory.js"></script>
+  <script src="controllers/zaposleni.controller.js"></script>
+  <script src="components/modal/modal.component.js"></script>
+  <script src="components/user-details/user-details.component.js"></script>
+  <script src="components/add-zaposleni/add-zaposleni.component.js"></script>
+  <script src="directives/long-press.directive.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* Popup slide-up animation — not available via Tailwind CDN without config */
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.popup-animate {
+  animation: slideUp 0.2s ease;
+}
